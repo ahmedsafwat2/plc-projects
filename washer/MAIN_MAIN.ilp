@@ -1,0 +1,65 @@
+(*2*)
+(* Network 0 *)
+LD    %I0.1
+OR    %M0.0
+AND    %I0.0
+ST   %M0.0
+(* Network 1 *)
+LD    %I0.1
+OR    %Q0.0
+OR    %M0.6
+AND    %M0.0
+ANDN    %M0.1
+ST   %Q0.0
+(* Network 2 *)
+LD    %Q0.0
+AND    %M0.0
+TON   T0, 5000
+__CR_EQ_1
+MOVE    T0, %MW10
+__CR_RESTORE
+ST   %M0.1
+(* Network 3 *)
+LD    %M0.1
+OR    %M0.2
+AND    %M0.0
+ANDN    %M0.3
+ST   %M0.2
+(* Network 4 *)
+LD    %M0.2
+ANDN    %Q0.0
+AND    %M0.0
+TON   T1, 2000
+__CR_EQ_1
+MOVE    T1, %MW20
+__CR_RESTORE
+ST   %M0.3
+(* Network 5 *)
+LD    %M0.3
+OR    %Q0.1
+ANDN    %M0.4
+AND    %M0.0
+ST   %Q0.1
+(* Network 6 *)
+LD    %Q0.1
+AND    %M0.0
+TON   T2, 5000
+__CR_EQ_1
+MOVE    T2, %MW30
+__CR_RESTORE
+ST   %M0.4
+(* Network 7 *)
+LD    %M0.4
+OR    %M0.5
+AND    %M0.0
+ANDN    %M0.6
+ST   %M0.5
+(* Network 8 *)
+LD    %M0.5
+ANDN    %Q0.1
+AND    %M0.0
+TON   T3, 2000
+__CR_EQ_1
+MOVE    T3, %MW40
+__CR_RESTORE
+ST   %M0.6
